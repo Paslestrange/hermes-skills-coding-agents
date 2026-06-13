@@ -52,3 +52,4 @@ opencode run "Implement OAuth2 login in src/auth/. Add tests. Run npm test."
 ## License
 
 MIT — See individual skill files for details.
+# Test
