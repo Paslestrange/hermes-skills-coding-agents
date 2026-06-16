@@ -21,12 +21,12 @@ Is the task analysis/review/audit?
 | **Output style** | Terse, structured tables | Verbose, narrative with reasoning |
 | **Speed** | ⭐⭐⭐ Fast (2-3 min) | ⭐⭐ Medium (5-10 min) |
 | **PR Review** | ⭐⭐⭐ Excellent (structured) | ⭐⭐ Good (too chatty) |
-| **Security Audit** | ⭐⭐⭐ Excellent | ⭐⭐⭐ Excellent |
 | **Architecture Analysis** | ⭐⭐⭐ Excellent | ⭐⭐ Good |
 | **Quick Implementation** | ⭐⭐⭐ Good (bounded tasks) | ⭐⭐⭐ Good |
 | **Complex Implementation** | ⭐⭐ Limited (timeout) | ⭐⭐⭐ Excellent (long-running) |
 | **Interactive Debug** | ❌ No TUI | ⭐⭐⭐ TUI with sessions |
 | **Refactoring** | ⭐⭐ Limited | ⭐⭐⭐ Excellent |
+| **Security Audit** | ❌ Refused by Gemini policy | ⭐⭐⭐ Possible (model-dependent) |
 | **Model choice** | Gemini only | Any provider (OpenRouter, etc.) |
 | **File attachments** | ❌ No | ⭐⭐⭐ `-f` flag |
 | **Session persistence** | ❌ Stateless | ⭐⭐⭐ Sessions, resume |

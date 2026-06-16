@@ -261,3 +261,66 @@ Success criteria:
 4. For long tasks, provide progress updates from `process` logs.
 5. Report concrete outcomes (files changed, tests, remaining risks).
 6. Exit interactive sessions with Ctrl+C or kill, never `/exit`.
+
+---
+
+## Orchestration Patterns
+
+### One-Shot Implementation Workflow
+
+1. **Verify readiness:** `opencode auth list`, `git status`
+2. **Run task:** `opencode run 'Implement ...'` with `timeout=300`
+3. **Hermes verification:** Check `git diff --stat`, run tests, run type-checker
+4. **Iterate if needed:** Fix issues with follow-up `opencode run` commands
+
+### Interactive Debugging Workflow
+
+For complex bugs requiring multiple investigation steps:
+
+```bash
+# Start interactive session
+terminal(command="opencode", workdir="/path/to/repo", background=true, pty=true)
+# Returns session_id
+
+# Send initial prompt
+process(action="submit", session_id="<id>", data="Debug why tests fail in CI but pass locally.")
+
+# Check progress
+process(action="poll", session_id="<id>")
+
+# Send follow-up
+process(action="submit", session_id="<id>", data="Check the Firestore mock in test-setup.ts.")
+
+# Exit
+process(action="write", session_id="<id>", data="\x03")
+```
+
+### Parallel Work Pattern
+
+Run multiple independent tasks simultaneously:
+
+```bash
+# Task 1
+terminal(command="opencode run 'Fix issue #101'", workdir="/tmp/issue-101", background=true, pty=true)
+
+# Task 2
+terminal(command="opencode run 'Add parser tests'", workdir="/tmp/issue-102", background=true, pty=true)
+
+# Monitor
+process(action="list")
+```
+
+### Verification Checklist
+
+Before trusting OpenCode output:
+- [ ] Check `git diff --stat` to see what files changed
+- [ ] Run tests independently
+- [ ] Run type-checker independently
+- [ ] Review the actual diff for quality
+- [ ] Verify no unintended files modified
+- [ ] Distinguish pre-existing vs. newly introduced issues
+
+## References
+
+- `references/opencode-vs-antigravity.md` — Detailed comparison with examples
+- `references/implementation-patterns.md` — Common implementation task templates
